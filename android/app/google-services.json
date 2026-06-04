@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1009609566183",
+    "project_id": "ubicaciontienporeal",
+    "storage_bucket": "ubicaciontienporeal.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1009609566183:android:1eee3e5f06c1893ec2ff42",
+        "android_client_info": {
+          "package_name": "com.example.ubacion_en_tiempo_real"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDpKIgWH6h6nypyg7pWQQzIN5PSdBmybUY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

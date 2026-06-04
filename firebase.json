@@ -1,0 +1,32 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "database": {
+    "rules": "database.rules.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "buildConfigurations": {
+          ".": {
+            "projectId": "ubicaciontienporeal",
+            "appId": "1:1009609566183:android:1eee3e5f06c1893ec2ff42",
+            "fileOutput": "android/app/google-services.json"
+          }
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "ubicaciontienporeal",
+          "configurations": {
+            "android": "1:1009609566183:android:1eee3e5f06c1893ec2ff42",
+            "ios": "1:1009609566183:ios:bc808606775c2c9dc2ff42",
+            "web": "1:1009609566183:web:cff26f06bfaff454c2ff42"
+          }
+        }
+      }
+    }
+  }
+}
