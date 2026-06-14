@@ -14,8 +14,6 @@ import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/realtime_map_screen.dart';
-import 'screens/route_detail_screen.dart';
-import 'screens/routes_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/stop_search_screen.dart';
@@ -98,8 +96,6 @@ class BusTrackerApp extends StatelessWidget {
             LoginScreen.routeName => const LoginScreen(),
             RegisterScreen.routeName => const RegisterScreen(),
             HomeScreen.routeName => const HomeScreen(),
-            RoutesScreen.routeName => const RoutesScreen(),
-            RouteDetailScreen.routeName => RouteDetailScreen.fromSettings(settings),
             RealtimeMapScreen.routeName => RealtimeMapScreen.fromSettings(settings),
             HistoryScreen.routeName => const HistoryScreen(),
             StopSearchScreen.routeName => const StopSearchScreen(),

@@ -3,25 +3,56 @@
     "ubicaciones": {
       "$rutaId": {
         ".read": "auth != null",
-        ".write": "auth != null",
-        ".validate": "newData.hasChildren(['latitud', 'longitud', 'velocidad', 'timestamp', 'usuarioId'])",
-        "latitud": {
-          ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
-        },
-        "longitud": {
-          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
-        },
-        "velocidad": {
-          ".validate": "newData.isNumber() && newData.val() >= 0"
-        },
-        "timestamp": {
-          ".validate": "newData.isNumber()"
-        },
-        "usuarioId": {
-          ".validate": "newData.isString() && newData.val() == auth.uid"
-        },
-        "$other": {
-          ".validate": false
+        "$userId": {
+          ".write": "auth != null && auth.uid == $userId",
+          ".validate": "newData.hasChildren(['latitud', 'longitud', 'velocidad', 'timestamp', 'usuarioId']) && newData.child('usuarioId').val() == $userId",
+          "latitud": {
+            ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+          },
+          "longitud": {
+            ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+          },
+          "velocidad": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "timestamp": {
+            ".validate": "newData.isNumber()"
+          },
+          "usuarioId": {
+            ".validate": "newData.isString() && newData.val() == auth.uid"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "trayectorias": {
+      "$rutaId": {
+        ".read": "auth != null",
+        "$userId": {
+          ".write": "auth != null && auth.uid == $userId",
+          "$autoId": {
+            ".validate": "newData.hasChildren(['latitud', 'longitud', 'velocidad', 'timestamp', 'usuarioId']) && newData.child('usuarioId').val() == auth.uid",
+            "latitud": {
+              ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+            },
+            "longitud": {
+              ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+            },
+            "velocidad": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "timestamp": {
+              ".validate": "newData.isNumber()"
+            },
+            "usuarioId": {
+              ".validate": "newData.isString() && newData.val() == auth.uid"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
         }
       }
     }

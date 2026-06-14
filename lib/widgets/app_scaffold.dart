@@ -7,7 +7,6 @@ import '../screens/history_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/login_screen.dart';
 import '../screens/profile_screen.dart';
-import '../screens/routes_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/stop_search_screen.dart';
 
@@ -69,7 +68,6 @@ class AppDrawer extends StatelessWidget {
             ),
           ),
           _DrawerItem(icon: Icons.dashboard, label: 'Inicio', routeName: HomeScreen.routeName),
-          _DrawerItem(icon: Icons.route, label: 'Rutas', routeName: RoutesScreen.routeName),
           _DrawerItem(icon: Icons.history, label: 'Historial', routeName: HistoryScreen.routeName),
           _DrawerItem(icon: Icons.search, label: 'Buscador', routeName: StopSearchScreen.routeName),
           _DrawerItem(icon: Icons.hub, label: 'Conexiones', routeName: GraphScreen.routeName),

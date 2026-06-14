@@ -1,6 +1,6 @@
 # BusTracker Comunitario
 
-Aplicacion movil Flutter para transporte publico colaborativo. Un pasajero inicia sesion, elige una ruta y comparte su ubicacion GPS temporalmente durante el viaje. Otros usuarios ven la posicion actualizada en tiempo real sobre OpenStreetMap.
+Aplicacion movil Flutter para transporte publico colaborativo. Un pasajero inicia sesion, usa la ruta unica Padre Eterno - Familia Guti y comparte su ubicacion GPS temporalmente durante el viaje. Otros usuarios ven la posicion actualizada en tiempo real sobre OpenStreetMap.
 
 El proyecto esta configurado en esta misma carpeta, sin crear otro proyecto Flutter:
 
@@ -82,21 +82,32 @@ Firestore:
 - `rutas/{id}`: `id`, `nombre`, `descripcion`, `paraderos`
 - `paraderos/{id}`: `id`, `nombre`, `latitud`, `longitud`
 
+La app maneja una sola ruta:
+
+- `ruta-padre-eterno-familia-guti`
+- Inicio: `Padre Eterno`
+- Final: `Familia Guti`
+- Total: 118 paraderos/nodos
+
 Realtime Database:
 
 ```json
 {
   "ubicaciones": {
     "rutaId": {
-      "latitud": -8.1116,
-      "longitud": -79.0288,
-      "velocidad": 8.5,
-      "timestamp": 1780000000000,
-      "usuarioId": "uid"
+      "usuarioId": {
+        "latitud": -8.1116,
+        "longitud": -79.0288,
+        "velocidad": 8.5,
+        "timestamp": 1780000000000,
+        "usuarioId": "uid"
+      }
     }
   }
 }
 ```
+
+Cada usuario activo escribe solo su propia ubicacion dentro de la ruta. El mapa lee todos los hijos de `ubicaciones/rutaId` y muestra varios marcadores, uno por pasajero activo. Si una ubicacion no se actualiza por mas de 2 minutos, la app deja de mostrarla como activa.
 
 ## Estructuras de Datos
 
@@ -144,7 +155,7 @@ stopTree.recorridoPreOrden();
 stopTree.recorridoPostOrden();
 ```
 
-`Graph<T>` representa conexiones entre paraderos. Se usa para BFS, DFS y camino mas corto.
+`Graph<T>` representa conexiones entre paraderos. En esta app cada paradero de la ruta unica es un nodo y cada tramo entre dos paraderos consecutivos es una arista. Se usa para BFS, DFS y camino mas corto.
 
 ```dart
 stopGraph.agregarNodo(stop);

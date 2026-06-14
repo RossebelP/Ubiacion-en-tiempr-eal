@@ -9,7 +9,7 @@ import '../widgets/firebase_status_banner.dart';
 import '../widgets/info_tile.dart';
 import 'graph_screen.dart';
 import 'history_screen.dart';
-import 'routes_screen.dart';
+import 'realtime_map_screen.dart';
 import 'stop_search_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -39,9 +39,17 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 16),
             InfoTile(
               icon: Icons.route,
-              title: 'Rutas disponibles',
-              value: '${routes.routes.length}',
-              onTap: () => Navigator.pushNamed(context, RoutesScreen.routeName),
+              title: 'Mi Ruta',
+              value: '1',
+              onTap: () {
+                if (routes.routes.isNotEmpty) {
+                  Navigator.pushNamed(
+                    context,
+                    RealtimeMapScreen.routeName,
+                    arguments: routes.routes.first.id,
+                  );
+                }
+              },
             ),
             const SizedBox(height: 10),
             InfoTile(
